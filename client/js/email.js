@@ -29,18 +29,31 @@ document.querySelectorAll('table.interactive').forEach(table => {
     });
 });
 
-// Delete selected row
-deleteemailbutton.addEventListener('click', () => {
+deleteemailbutton.addEventListener('click', async () => {
+    const selectedRow = document.querySelector('table.interactive tbody tr.highlighted');
 
-    console.log("Delete button clicked, removing email...");
+    if (!selectedRow) {
+        alert('Select an email to delete.');
+        return;
+    }
+
+    let response;
+    try {
+        response = await fetch(`/emails/${encodeURIComponent(selectedRow.dataset.emailId)}`, {
+            method: 'DELETE'
+        });
+    } catch (error) {
+        console.error('Email deletion request failed:', error);
+        alert('Could not reach the server. Please try again.');
+        return;
+    }
+
+    if (!response.ok) {
+        alert('Could not delete the email. Please try again.');
+        return;
+    }
+
+    selectedRow.remove();
     ducks.currentTime = 0;
     ducks.play();
-
-    document.querySelectorAll('table.interactive tbody tr').forEach(row => {
-
-        if (row.classList.contains('highlighted')) {
-            row.remove();
-        }
-
-    });
 });

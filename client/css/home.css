@@ -3,3 +3,45 @@ tbody tr:hover {
   color: white;
   cursor: pointer;
 }
+/* 
+.draggable-window {
+    position: absolute;
+    left: 50%;
+    top: 50px;
+    transform: translateX(-50%);
+}  */
+
+.unread td {
+    font-weight: bold;
+}
+
+.compose-window {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+}
+
+.compose-window[hidden] {
+    display: none;
+}
+
+.compose-window .field-row-stacked {
+    margin-bottom: 12px;
+}
+
+.compose-window input,
+.compose-window textarea {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.compose-actions {
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}

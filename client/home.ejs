@@ -11,7 +11,7 @@
     </head>
     <body style="background-color:#008080; padding: 20px; font-family: 'MS Sans Serif', Arial, sans-serif;">
     <img src="assets/favicon.png" alt="logo" style="display: block; margin: 0 auto 20px; width: 64px; height: 64px;">
-    <div class="window" style="width: 1000px; margin: 0 auto;">
+    <div class="window" style="width: 1000px; margin: 0 auto;" id="mainWindow">
         <div class="title-bar">
             <div class="title-bar-text"><%= username %> - Home</div>
             <div class="title-bar-controls">
@@ -25,7 +25,7 @@
             <p>Welcome to your Duck Mail inbox! This is where you'll find all your quacks and messages from fellow ducks. Stay tuned for updates and new features coming soon!</p>
         </div>
 
-        <button style="margin-left: 10px;margin-right: 10px;">New Email</button>
+        <button id="NewEmail" type="button" aria-controls="composeWindow" aria-expanded="false" style="margin-left: 10px;margin-right: 10px;">New Email</button>
         <button style="margin-right: 10px;">Reply</button>
         <button style="margin-right: 10px;">Forward</button>
         <button id="DeleteButton" style="margin-right: 10px;">Delete</button>
@@ -42,11 +42,13 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td>Duck Mail</td>
-            <td>Example Email from DuckMail!</td>
-            <td>Insert Time Here</td>
-        </tr>
+            <% emails.forEach(email => { %>
+                <tr data-email-id="<%= email._id %>">
+                    <td><%= email.sender %></td>
+                    <td><%= email.subject %></td>
+                    <td><%= email.sentAt.toLocaleString() %></td>
+                </tr>
+            <% }) %>
         </tbody>
     </table>
     </div>
@@ -56,9 +58,43 @@
         </div>
     </div>
 
+    <div class="window compose-window" id="composeWindow" role="dialog" aria-labelledby="composeTitle" hidden>
+        <div class="title-bar">
+            <div class="title-bar-text" id="composeTitle">New Message</div>
+            <div class="title-bar-controls">
+                <button id="closeCompose" type="button" aria-label="Close"></button>
+            </div>
+        </div>
+        <div class="window-body">
+            <form id="composeForm">
+                <div class="field-row-stacked">
+                    <label for="composeRecipient">To</label>
+                    <input id="composeRecipient" name="recipient" type="text" autocomplete="email" required>
+                </div>
+                <div class="field-row-stacked">
+                    <label for="composeSubject">Subject</label>
+                    <input id="composeSubject" name="subject" type="text" required>
+                </div>
+                <div class="field-row-stacked">
+                    <label for="composeBody">Message</label>
+                    <textarea id="composeBody" name="body" rows="8" required></textarea>
+                </div>
+                <div class="field-row compose-actions">
+                    <button type="button" id="discardCompose">Discard</button>
+                    <button type="button" title="Cannot be undone">Send</button>
+                </div>
+            </form>
+        </div>
+        <div class="status-bar">
+            <p class="status-bar-field"> DATABASE IS RUNNING ON PORT: <%= process.env.PORT %> </p>
+        </div>
+    </div>
+
     <p style="text-align: center; margin-top: 20px; color: #fff;">© 2026 Duck Mail Inc. All rights reserved.</p>
     <audio id="duckSound" src="assets/duck.mp3"></audio>
     <script src="js/client.js"></script>
     <script src="js/email.js"></script>
+    <script src="js/compose.js"></script>
+    <!-- <script src="js/drag.js"></script> -->
 
 </html>
